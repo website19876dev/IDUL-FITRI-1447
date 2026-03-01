@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprize Lebaran!</title>
+    <style>
+        :root {
+            --gold: #f1c40f;
+            --dark-green: #0d2b1d;
+        }
+
+        body {
+            background: radial-gradient(circle, #1a472a, var(--dark-green));
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            margin: 0;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container { width: 90%; max-width: 400px; }
+
+        /* Bedug Style */
+        .bedug-box {
+            position: relative;
+            cursor: pointer;
+            transition: 0.2s;
+            margin: 20px auto;
+            width: 200px;
+        }
+        .bedug-body {
+            height: 100px; background: #7e4a35;
+            border-radius: 15px; border: 4px solid #3d241a;
+            position: relative;
+        }
+        .bedug-skin {
+            position: absolute; right: -10px; top: 10px;
+            width: 30px; height: 80px;
+            background: #ecdcb0; border-radius: 50%;
+            border: 3px solid #c4a47c;
+        }
+
+        /* Hidden Content */
+        #content, #wallet-options { display: none; }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid var(--gold);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.5s;
+        }
+
+        .btn {
+            background: var(--gold);
+            color: var(--dark-green);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .wallet-btn {
+            background: white;
+            color: #333;
+            margin: 5px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* Notification Style */
+        #notification {
+            position: fixed;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 350px;
+            background: white;
+            color: #333;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 100;
+        }
+
+        #notification.show { top: 20px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } }
+        .shake { animation: shake 0.1s infinite; }
+        @keyframes shake { 0% { transform: rotate(0); } 50% { transform: rotate(3deg); } 100% { transform: rotate(0); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="step1">
+        <h2>Pukul Bedugnya!</h2>
+        <div class="bedug-box" id="bedugBtn" onclick="pukulBedug()">
+            <div class="bedug-body"><div class="bedug-skin"></div></div>
+        </div>
+    </div>
+
+    <div id="content" class="card">
+        <h2 style="color: var(--gold);">Selamat Idul Fitri!</h2>
+        <p><i>"Tuku kupat keleru santen,<br>menawi lepat nyuwun ngapunten."</i></p>
+        <hr border="0" style="border-top: 1px solid rgba(255,255,255,0.2)">
+        <p>Anda mendapatkan saldo THR sebesar:</p>
+        <h1 style="margin: 10px 0;">Rp 100.000</h1>
+        <button class="btn" onclick="showWallets()">KLAIM THR SEKARANG</button>
+    </div>
+
+    <div id="wallet-options" class="card">
+        <h3>Pilih Metode Pencairan:</h3>
+        <button class="btn wallet-btn" onclick="sendNotif('OVO')">🟢 OVO</button>
+        <button class="btn wallet-btn" onclick="sendNotif('DANA')">🔵 DANA</button>
+        <button class="btn wallet-btn" onclick="sendNotif('ShopeePay')">🟠 ShopeePay</button>
+    </div>
+</div>
+
+<div id="notification">
+    <div id="app-icon" style="width: 40px; height: 40px; border-radius: 8px;"></div>
+    <div style="text-align: left;">
+        <strong id="app-name">System</strong>
+        <div id="app-msg" style="font-size: 0.9em;">Berhasil menerima saldo...</div>
+    </div>
+</div>
+
+<script>
+    function pukulBedug() {
+        const bedug = document.getElementById('bedugBtn');
+        bedug.classList.add('shake');
+        
+        setTimeout(() => {
+            document.getElementById('step1').style.display = 'none';
+            document.getElementById('content').style.display = 'block';
+        }, 500);
+    }
+
+    function showWallets() {
+        document.getElementById('content').style.display = 'none';
+        document.getElementById('wallet-options').style.display = 'block';
+    }
+
+    function sendNotif(type) {
+        const notif = document.getElementById('notification');
+        const icon = document.getElementById('app-icon');
+        const name = document.getElementById('app-name');
+        const msg = document.getElementById('app-msg');
+
+        if(type === 'OVO') {
+            icon.style.background = '#4C2A86';
+            name.innerText = 'OVO';
+            msg.innerText = 'Top Up Rp 100.000 dari "Hamba Allah" berhasil!';
+        } else if(type === 'DANA') {
+            icon.style.background = '#118EEA';
+            name.innerText = 'DANA';
+            msg.innerText = 'Berhasil isi saldo Rp 100.000. Cek detailnya di sini!';
+        } else {
+            icon.style.background = '#EE4D2D';
+            name.innerText = 'ShopeePay';
+            msg.innerText = 'Dana Rp 100.000 masuk ke kantongmu! Selamat Lebaran!';
+        }
+
+        notif.classList.add('show');
+        
+        // Sembunyikan notif setelah 5 detik, lalu beri pesan "Zonk"
+        setTimeout(() => {
+            notif.classList.remove('show');
+            setTimeout(() => {
+                alert("Selamat Lebaran! Saldo THR-nya boongan ya, mohon maaf lahir batin! 🙏😄");
+            }, 600);
+        }, 5000);
+    }
+</script>
+
+</body>
+</html>
